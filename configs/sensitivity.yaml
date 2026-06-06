@@ -1,0 +1,13 @@
+# Sensitivity / chunk-size sweep and group-size/residual
+#.
+seed: 42
+model: llama2-13b
+sequence_length: 4096
+batch_size: 16
+tensor_parallel: 8
+hardware: a100-nvlink
+
+sweeps:
+  chunk_factor: [1, 2, 4, 8]    # chi
+  group_size: [16, 32, 64, 128] # G
+  residual_len: [32, 64, 128, 256]  # R

@@ -1,0 +1,16 @@
+# Main comparison across model sizes.
+seed: 42
+models: [llama2-7b, llama2-13b, llama2-70b, mistral-7b, qwen-14b]
+sequence_length: 4096
+batch_size: 16
+tensor_parallel: 8
+hardware: a100-nvlink
+
+compression:
+  bit_set: [2, 3, 4, 6, 8]
+  group_size: 32
+  residual_len: 128
+
+scheduler:
+  chunk_factor: 2
+  time_bin_us: 5.0

@@ -1,0 +1,35 @@
+# Ablation: remove one component at a time.
+# Each variant disables part of the pipeline so its contribution can be measured.
+seed: 42
+model: llama2-13b
+sequence_length: 4096
+batch_size: 16
+tensor_parallel: 8
+hardware: a100-nvlink
+
+variants:
+  - name: full                  # full StreamKV
+    streaming: true
+    adaptive_bitrate: true
+    differentiable_prior: true
+    fixed_bits: null
+  - name: no_streaming          # w/o streaming scheduler (sequential stages)
+    streaming: false
+    adaptive_bitrate: true
+    differentiable_prior: true
+    fixed_bits: null
+  - name: no_adaptive           # w/o adaptive bitrate controller
+    streaming: true
+    adaptive_bitrate: false
+    differentiable_prior: true
+    fixed_bits: null
+  - name: no_differentiable     # w/o differentiable prior (uniform prior)
+    streaming: true
+    adaptive_bitrate: true
+    differentiable_prior: false
+    fixed_bits: null
+  - name: fixed_4bit            # fixed 4-bit compression
+    streaming: true
+    adaptive_bitrate: false
+    differentiable_prior: false
+    fixed_bits: 4

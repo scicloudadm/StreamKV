@@ -1,0 +1,30 @@
+# Default hyperparameters.
+seed: 42
+
+model: llama2-13b          # default model
+sequence_length: 4096
+batch_size: 16
+tensor_parallel: 8         # multi-GPU shard count
+
+hardware: a100-nvlink      # NVLink, 600 GB/s
+
+compression:
+  bit_set: [2, 3, 4, 6, 8] # candidate bit-widths
+  group_size: 32           # quantization group size G (following KIVI)
+  residual_len: 128        # recent tokens kept in fp16
+
+scheduler:
+  chunk_factor: 2          # chi: layers grouped per NCCL call
+  time_bin_us: 5.0         # time discretization bin (delta)
+
+controller:
+  hidden: 128              # 2-layer MLP width
+  rate_limit_steps: 16     # min steps between offset changes (stability)
+  conservative_bits: 8     # guardrail fallback bit-width
+  distortion_threshold: 0.05  # delta_A: label-free guardrail trigger
+
+calibration:
+  lambda_latency: 0.1      # latency-term weight
+  lambda_memory: 0.01      # memory-term weight
+  steps: 300
+  lr: 0.05
